@@ -2360,3 +2360,51 @@ export const downloadViewOnceMessage = async (message: any, type: 'buffer' | 'st
 	}
 	return downloadMediaMessage(message, type, options, ctx)
 }
+
+export const getButtonReplyInfo = (message: any): { id: string; displayText: string; type: 'legacy' | 'template' | 'interactive' } | undefined => {
+	const content = normalizeMessageContent(message?.message || message)
+	if (!content) return undefined
+	const makeReply = (id: unknown, displayText: unknown, type: 'legacy' | 'template' | 'interactive') => {
+		if (typeof id !== 'string' || !id) return undefined
+		return {
+			id,
+			displayText: typeof displayText === 'string' ? displayText : '',
+			type
+		}
+	}
+	const legacy = content.buttonsResponseMessage
+	if (legacy) {
+		return makeReply(legacy.selectedButtonId, legacy.selectedDisplayText, 'legacy')
+	}
+	const template = content.templateButtonReplyMessage
+	if (template) {
+		return makeReply(template.selectedId, template.selectedDisplayText, 'template')
+	}
+	const interactive = content.interactiveResponseMessage
+	const nativeFlow = interactive?.nativeFlowResponseMessage
+	if (!nativeFlow?.paramsJson) return undefined
+	try {
+		const params = JSON.parse(nativeFlow.paramsJson)
+		if (!params || typeof params !== 'object' || Array.isArray(params)) return undefined
+		return makeReply(
+			params.id ?? params.selected_id ?? params.button_id ?? params.row_id,
+			params.display_text ?? params.title ?? params.text ?? interactive.body?.text,
+			'interactive'
+		)
+	} catch {
+		return undefined
+	}
+}
+
+export const getListReplyInfo = (message: any) => {
+	const content = normalizeMessageContent(message?.message || message)
+	if (!content) return undefined
+	const list = content.listResponseMessage
+	const selectedRowId = list?.singleSelectReply?.selectedRowId
+	if (typeof selectedRowId !== 'string' || !selectedRowId) return undefined
+	return {
+		rowId: selectedRowId,
+		title: typeof list.title === 'string' ? list.title : '',
+		description: typeof list.description === 'string' ? list.description : ''
+	}
+}

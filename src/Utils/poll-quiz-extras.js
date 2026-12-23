@@ -1,8 +1,7 @@
 /* supunfernando-baileys — Maintained by Mr. Supun Fernando (https://supunofc.site). */
 import { Boom } from '../Foundation/boom.js';
 import { isJidGroup, isLidUser, isPnUser, jidDecode, jidNormalizedUser } from '../WABinary/index.js';
-import { getAggregateVotesInPollMessage } from './messages.js';
-import { getButtonReplyInfo } from './interactive.js';
+import { getAggregateVotesInPollMessage, getButtonReplyInfo } from './messages.js';
 
 const UNITS = { s: 1000, m: 60000, h: 3600000, d: 86400000 };
 const MAX_MS = 2 ** 31 - 1;
