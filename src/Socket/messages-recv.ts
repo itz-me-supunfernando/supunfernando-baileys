@@ -1,7 +1,7 @@
 import NodeCache from '../Foundation/cache.js'
 import { Boom } from '../Foundation/boom.js'
 import { randomBytes } from 'crypto'
-import Long from 'long'
+import Long from '../Foundation/long.js'
 import { proto } from '../../WAProto/index.js'
 import {
 	DEFAULT_CACHE_TTLS,

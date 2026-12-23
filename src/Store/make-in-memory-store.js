@@ -1,7 +1,72 @@
 /* supunfernando-vip-baileys — Maintained by Mr. Supun Fernando (https://supunofc.site). */
 
-import keyedDB from '@adiwajshing/keyed-db';
+import { createRequire } from 'node:module';
 import { writeFileSync, readFileSync, existsSync } from 'fs';
+
+const _require = createRequire(import.meta.url);
+class FallbackKeyedDB {
+    constructor(keySpec, idFn) {
+        this._keySpec = keySpec;
+        this._idFn = idFn;
+        this._map = new Map();
+    }
+    get array() {
+        const list = [...this._map.values()];
+        if (this._keySpec?.key && this._keySpec?.compare) {
+            list.sort((a, b) => this._keySpec.compare(this._keySpec.key(a), this._keySpec.key(b)));
+        }
+        return list;
+    }
+    all() { return this.array; }
+    get(id) { return this._map.get(id); }
+    upsert(...items) {
+        for (const item of items) {
+            const id = this._idFn(item);
+            this._map.set(id, item);
+        }
+    }
+    insertIfAbsent(...items) {
+        const added = [];
+        for (const item of items) {
+            const id = this._idFn(item);
+            if (!this._map.has(id)) {
+                this._map.set(id, item);
+                added.push(item);
+            }
+        }
+        return added;
+    }
+    update(id, fn) {
+        const existing = this._map.get(id);
+        if (!existing) return false;
+        fn(existing);
+        return true;
+    }
+    delete(item) {
+        const id = typeof item === 'string' ? item : this._idFn(item);
+        return this._map.delete(id);
+    }
+    deleteById(id) { return this._map.delete(id); }
+    clear() { this._map.clear(); }
+    filter(predicate) {
+        const res = new FallbackKeyedDB(this._keySpec, this._idFn);
+        for (const item of this._map.values()) {
+            if (predicate(item)) res.upsert(item);
+        }
+        return res;
+    }
+    toJSON() { return this.array; }
+    fromJSON(arr) {
+        this.clear();
+        if (Array.isArray(arr)) this.upsert(...arr);
+    }
+}
+let keyedDB;
+try {
+    keyedDB = _require('@adiwajshing/keyed-db');
+} catch {
+    keyedDB = FallbackKeyedDB;
+}
 import { WAProto } from '../Types/index.js';
 import { LabelAssociationType } from '../Types/LabelAssociation.js';
 import { DEFAULT_CONNECTION_CONFIG } from '../Defaults/index.js';
