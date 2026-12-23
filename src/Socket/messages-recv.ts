@@ -1,7 +1,6 @@
 import NodeCache from '../Foundation/cache.js'
 import { Boom } from '../Foundation/boom.js'
 import { randomBytes } from 'crypto'
-import Long from '../Foundation/long.js'
 import { proto } from '../../WAProto/index.js'
 import {
 	DEFAULT_CACHE_TTLS,
@@ -181,7 +180,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	const fetchMessageHistory = async (
 		count: number,
 		oldestMsgKey: WAMessageKey,
-		oldestMsgTimestamp: number | Long
+		oldestMsgTimestamp: number | any
 	): Promise<string> => {
 		if (!authState.creds.me?.id) {
 			throw new Boom('Not authenticated')
