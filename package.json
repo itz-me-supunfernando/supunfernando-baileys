@@ -29,6 +29,7 @@
     "supunmd",
     "baileys-mod",
     "api"
+  ],
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
     "exports": {
