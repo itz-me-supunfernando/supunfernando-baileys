@@ -713,6 +713,18 @@ export const chatModificationToAppPatch = (mod: ChatModification, jid: string) =
 			apiVersion: 6,
 			operation: OP.SET
 		}
+	} else if ('statusMute' in mod) {
+		patch = {
+			syncAction: {
+				userStatusMuteAction: {
+					muted: !!(mod as any).statusMute
+				}
+			},
+			index: ['userStatusMute', jid],
+			type: 'regular_high',
+			apiVersion: 2,
+			operation: OP.SET
+		}
 	} else if ('pushNameSetting' in mod) {
 		patch = {
 			syncAction: {

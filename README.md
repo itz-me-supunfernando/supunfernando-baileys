@@ -943,6 +943,8 @@ const statusSock = makeWASocket({
 })
 await sock.markStatusSeen(statusMsg.key)
 await sock.reactStatus(statusMsg.key, '🔥')
+await sock.muteStatus('94712345678@s.whatsapp.net')
+await sock.unmuteStatus('94712345678@s.whatsapp.net')
 await sock.reactWithSticker(incomingMsg.key, fs.readFileSync('./sticker.webp'))
 await sock.sendStickerAudio(jid, {
     image: fs.readFileSync('./image.png'),
