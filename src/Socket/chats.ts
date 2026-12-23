@@ -1549,6 +1549,10 @@ export const makeChatsSocket = (config: SocketConfig) => {
 	const muteStatus = (jid: string, muted = true) =>
 		chatModify({ statusMute: muted } as any, resolveTargetJid(jid))
 	const unmuteStatus = (jid: string) => muteStatus(jid, false)
+	const setStatusNotification = (jid: string, enabled = true) =>
+		chatModify({ statusNotification: enabled } as any, resolveTargetJid(jid))
+	const enableStatusNotifications = (jid: string) => setStatusNotification(jid, true)
+	const disableStatusNotifications = (jid: string) => setStatusNotification(jid, false)
 
 	const resolveTargetJid = (jid: string) => (jid && sock.resolveJid ? sock.resolveJid(jid) : jid)
 	const executeChatWMex = (variables: Record<string, any>, queryId: string, dataPath: string) =>
@@ -1817,6 +1821,9 @@ export const makeChatsSocket = (config: SocketConfig) => {
 		unmuteStatus,
 		muteContactStatus: muteStatus,
 		unmuteContactStatus: unmuteStatus,
+		setStatusNotification,
+		enableStatusNotifications,
+		disableStatusNotifications,
 		blockContact,
 		unblockContact,
 		markChatRead,

@@ -725,6 +725,18 @@ export const chatModificationToAppPatch = (mod: ChatModification, jid: string) =
 			apiVersion: 2,
 			operation: OP.SET
 		}
+	} else if ('statusNotification' in mod) {
+		patch = {
+			syncAction: {
+				statusPostOptInNotificationPreferencesAction: {
+					enabled: !!(mod as any).statusNotification
+				}
+			},
+			index: ['status_post_opt_in_notification_preferences', jid],
+			type: 'regular_high',
+			apiVersion: 1,
+			operation: OP.SET
+		}
 	} else if ('pushNameSetting' in mod) {
 		patch = {
 			syncAction: {

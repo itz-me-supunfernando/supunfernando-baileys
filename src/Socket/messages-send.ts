@@ -2582,7 +2582,77 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 				)
 			}
 			return sent
-		}
+		},
+		reshareStatus: async (
+			statusMsg: any,
+			options: {
+				caption?: string
+				text?: string
+				statusJidList?: string[]
+				audience?: string
+				attributionType?: number
+				backgroundColor?: string
+			} & Record<string, any> = {}
+		) => {
+			if (!statusMsg?.message) {
+				throw new Boom('reshareStatus requires a status message with .message', { statusCode: 400 })
+			}
+			const normalized = normalizeMessageContent(statusMsg.message) || statusMsg.message
+			const authorJid =
+				statusMsg.key?.participantAlt ||
+				statusMsg.key?.participant ||
+				statusMsg.participant ||
+				statusMsg.key?.remoteJid
+			const attributionType =
+				options.attributionType ?? proto.ContextInfo.StatusAttributionType.RESHARED_FROM_POST
+			const contextInfo = {
+				...(options.contextInfo || {}),
+				statusAttributionType: attributionType,
+				...(statusMsg.key?.id
+					? {
+							stanzaId: statusMsg.key.id,
+							participant: authorJid,
+							remoteJid: 'status@broadcast',
+							quotedMessage: statusMsg.message
+						}
+					: {})
+			}
+			let content: Record<string, any>
+			if (normalized?.imageMessage) {
+				content = {
+					image: { url: normalized.imageMessage.url },
+					caption: options.caption ?? normalized.imageMessage.caption ?? '',
+					contextInfo
+				}
+			} else if (normalized?.videoMessage) {
+				content = {
+					video: { url: normalized.videoMessage.url },
+					caption: options.caption ?? normalized.videoMessage.caption ?? '',
+					contextInfo
+				}
+			} else if (normalized?.audioMessage) {
+				content = {
+					audio: { url: normalized.audioMessage.url },
+					ptt: normalized.audioMessage.ptt ?? true,
+					contextInfo
+				}
+			} else {
+				const bodyText =
+					options.text ??
+					options.caption ??
+					normalized?.extendedTextMessage?.text ??
+					normalized?.conversation ??
+					''
+				content = {
+					text: bodyText,
+					...(options.backgroundColor ? { backgroundColor: options.backgroundColor } : {}),
+					contextInfo
+				}
+			}
+			return (sock as any).sendStatus(content, options.statusJidList || [], options)
+		},
+		sendStatusReshare: async (statusMsg: any, options: any = {}) =>
+			(sock as any).reshareStatus(statusMsg, options)
 	}
 }
 
