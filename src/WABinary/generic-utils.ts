@@ -216,7 +216,7 @@ export const getBizBinaryNode = (message: proto.IMessage): BinaryNode => {
 		}
 	}
 
-	if (firstButtonName && FLOWS_MAP[firstButtonName]) {
+	if (firstButtonName && FLOWS_MAP[firstButtonName] && buttons.every(b => b?.name === firstButtonName)) {
 		return {
 			tag: 'biz',
 			attrs: bizAttributes,
