@@ -40,7 +40,7 @@ export declare function encodeScheduledMessage(message: proto.IMessage, revealKe
 }
 export declare function decodeScheduledMessage(conditionalRevealMessage: any, revealKey: Uint8Array): proto.Message
 export declare function buildScheduledMsgMetaNode(input: {
-    kind?: 'schedule' | 'reveal'
+    kind?: 'schedule' | 'reveal' | 'unschedule'
     scheduledTimestampS?: number
     revealKeyId: string
     revealKey?: Uint8Array
@@ -49,3 +49,6 @@ export declare function buildUnscheduleProtocolMessage(key: proto.IMessageKey): 
     protocolMessage: proto.Message.IProtocolMessage
 }
 export declare function isScheduledTimeValid(scheduledTimestampS: number, nowSeconds?: number, window?: ScheduledMessageWindow): boolean
+export declare function getScheduledMessageWindow(jid?: string): ScheduledMessageWindow
+export declare function parseScheduleTimestamp(scheduledAt: Date | number | string, nowMs?: number): number
+export declare function validateScheduledContent(content: Record<string, any>): boolean

@@ -1136,7 +1136,7 @@ export const makeSocket = (config: SocketConfig) => {
 
 	let connectionState: 'connecting' | 'open' | 'close' = 'connecting'
 	let connectedAt: Date | undefined
-	let lastDisconnect: { error?: Error; date: Date } | undefined
+	let lastDisconnect: { error: Error | undefined; date: Date } | undefined
 	const jidAliases = new Map<string, string>(
 		Object.entries((config as any).jidAliases || {}).map(([k, v]) => [k, String(v)])
 	)
@@ -1161,7 +1161,7 @@ export const makeSocket = (config: SocketConfig) => {
 		if (connectionState === 'close') {
 			throw new Boom('Connection Closed', { statusCode: DisconnectReason.connectionClosed })
 		}
-		await bindWaitForConnectionUpdate(ev)(update => update.connection === 'open', timeoutMs)
+		await bindWaitForConnectionUpdate(ev)(async update => update.connection === 'open', timeoutMs)
 	}
 
 	const getConnectionHealth = () => ({
@@ -1231,7 +1231,7 @@ export const makeSocket = (config: SocketConfig) => {
 		},
 		checkNumber: async (phoneNumber: string | number) => {
 			const normalized = normalizePhone(phoneNumber)
-			const [result] = await onWhatsApp(normalized)
+			const [result] = (await onWhatsApp(normalized)) || []
 			if (result) return result
 			return {
 				jid: jidEncode(normalized, 's.whatsapp.net'),

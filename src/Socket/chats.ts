@@ -1777,7 +1777,8 @@ export const makeChatsSocket = (config: SocketConfig) => {
 			self: null,
 			notes: []
 		}
-		const [onWa] = await sock.onWhatsApp(number).catch(() => [])
+		const onWaList = (await sock.onWhatsApp(number).catch(() => [])) || []
+		const [onWa] = onWaList
 		info.exists = !!onWa?.exists
 		if (onWa?.jid) info.jid = onWa.jid
 		if (!info.exists) {

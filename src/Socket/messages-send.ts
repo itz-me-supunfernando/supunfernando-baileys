@@ -2232,15 +2232,6 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 			const msgContent = typeof content === 'string' ? { text: content } : content
 			return (sock as any).sendMessage(groupJid, msgContent, options)
 		},
-		sendChannelStatus: async (jid: string, content: any, options: any = {}) => {
-			const resolveTarget = (sock as any).resolveJid ? (sock as any).resolveJid : (value: string) => value
-			const targetJid = resolveTarget(jid)
-			if (isJidNewsletter(targetJid) && typeof (sock as any).sendNewsletterStatus === 'function') {
-				return await (sock as any).sendNewsletterStatus(targetJid, content, options)
-			}
-			const baseContent = typeof content === 'string' ? { text: content } : { ...(content || {}) }
-			return await (sock as any).sendMessage(targetJid, { ...baseContent, groupStatus: true }, options)
-		},
 		sendGroupStatus: async (jid: string, content: any, options: any = {}) => {
 			const baseContent = typeof content === 'string' ? { text: content } : { ...(content || {}) }
 			return await (sock as any).sendMessage(jid, { ...baseContent, groupStatus: true }, options)

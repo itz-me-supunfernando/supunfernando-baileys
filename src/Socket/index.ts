@@ -564,7 +564,7 @@ export const makeReconnectableSocket = (config: any) => {
 		if (state === 'close') {
 			throw new Boom('Connection Closed', { statusCode: DisconnectReason.connectionClosed })
 		}
-		await bindWaitForConnectionUpdate(publicEv)(update => update.connection === 'open', timeoutMs)
+		await bindWaitForConnectionUpdate(publicEv)(async update => update.connection === 'open', timeoutMs)
 	}
 
 	const attachSocket = (socket: any) => {
