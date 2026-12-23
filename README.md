@@ -26,7 +26,7 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/version-7.0.6-25D366?style=flat-square" />
+  <img src="https://img.shields.io/badge/version-0.0.18-25D366?style=flat-square" />
   <img src="https://img.shields.io/badge/module-ESM-303846?style=flat-square" />
   <img src="https://img.shields.io/badge/dependencies-0%20runtime-7c3aed?style=flat-square" />
   <img src="https://img.shields.io/badge/maintained%20by-Mr.%20Supun%20Fernando-black?style=flat-square" />
@@ -584,7 +584,7 @@ await sock.sendArticleCard(jid, {
 await sock.sendVipDock(jid, {
     image: './banner.jpg',
     title: 'Control Center',
-    pills: ['🟢 Online', '⚡ v7.0.6'],
+    pills: ['🟢 Online', '⚡ v0.0.18'],
     text: 'Select an action below:',
     footer: 'supunfernando-baileys',
     buttons: [
@@ -835,7 +835,7 @@ await sock.sendMessage(jid, { text: 'Via sendMessage shortcut', aiActions: true 
 
 await sock.sendRichMessage(jid, { text: 'Quick AI Rich message', suggestions: ['Help', 'Status'] })
 await sock.sendCodeBlock(jid, 'const x = 42;', msg, { language: 'javascript', title: 'Snippet' })
-await sock.sendTable(jid, 'Summary', ['Item', 'Value'], [['Version', '7.0.6']])
+await sock.sendTable(jid, 'Summary', ['Item', 'Value'], [['Version', '0.0.18']])
 
 const report = checkHtmlApp('<h1>Hello</h1>')
 if (report.ok) {
