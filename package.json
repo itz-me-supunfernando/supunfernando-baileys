@@ -1,6 +1,6 @@
 {
     "name": "supunfernando-baileys",
-    "version": "0.0.18",
+    "version": "0.0.19",
     "type": "module",
     "description": "supunfernando-baileys — All-in-One Zero-Dependency WhatsApp Web Multi-Device API by Mr. Supun Fernando",
     "author": "Mr. Supun Fernando",
@@ -23,6 +23,7 @@
     "supunfernando",
     "supunfernando-vip-baileys",
     "whatsapp",
+    "supunfernando-baileys",
     "whatsapp-api",
     "whatsapp-bot",
     "whatsapp-web",
