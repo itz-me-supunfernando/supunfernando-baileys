@@ -2388,7 +2388,7 @@ export const getButtonReplyInfo = (message: any): { id: string; displayText: str
 		if (!params || typeof params !== 'object' || Array.isArray(params)) return undefined
 		return makeReply(
 			params.id ?? params.selected_id ?? params.button_id ?? params.row_id,
-			params.display_text ?? params.title ?? params.text ?? interactive.body?.text,
+			params.display_text ?? params.title ?? params.text ?? interactive?.body?.text,
 			'interactive'
 		)
 	} catch {
