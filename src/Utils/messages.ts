@@ -42,6 +42,7 @@ import {
 } from '../Types/index.js'
 import { isJidGroup, isJidNewsletter, isJidStatusBroadcast, jidDecode, jidNormalizedUser, isPnUser, isLidUser } from '../WABinary/index.js'
 import { aesEncryptGCM, hmacSign, sha256 } from './crypto'
+import { buildInteractiveMessage, buildNativeFlowButton } from './interactive.js'
 import { generateMessageIDV2, getKeyAuthor, unixTimestampSeconds } from './generics'
 import type { ILogger } from './logger'
 import {
@@ -1303,11 +1304,110 @@ export const generateWAMessageContent = async (
 				initiatedByMe: true
 			}
 		}
+	} else if (hasProp(msg, 'interactive')) {
+		m.interactiveMessage = await buildInteractiveMessage(
+			(msg as any).interactive,
+			(media: any) => prepareWAMessageMedia(media, options),
+			options.logger
+		)
+	} else if (hasProp(msg, 'iosButtons') || hasProp(msg, 'interactiveRows') || hasProp(msg, 'interactiveButtons')) {
+		const rawMsg: any = msg
+		const bodyText = rawMsg.text ?? rawMsg.caption ?? ''
+		const rawBtns = rawMsg.iosButtons ?? rawMsg.interactiveRows ?? rawMsg.interactiveButtons ?? []
+		const buttons = rawBtns.map(buildNativeFlowButton)
+		const isIosStyle = Boolean(hasProp(msg, 'iosButtons') || rawMsg.iosStyle === true || rawMsg.bottomSheet)
+		const iosParamsJson = isIosStyle
+			? typeof rawMsg.messageParamsJson === 'string'
+				? rawMsg.messageParamsJson
+				: JSON.stringify({
+						bottom_sheet: {
+							in_thread_buttons_limit: Number(rawMsg.inThreadButtonsLimit) || 2,
+							divider_indices: Array.isArray(rawMsg.dividerIndices) ? rawMsg.dividerIndices : [1, 2, 3],
+							list_title: String(rawMsg.listTitle || rawMsg.title || 'Select an option'),
+							button_title: String(rawMsg.buttonTitle || 'Options')
+						}
+					})
+			: undefined
+		const header =
+			rawMsg.title || rawMsg.subtitle
+				? { title: rawMsg.title || '', subtitle: rawMsg.subtitle || '', hasMediaAttachment: false }
+				: undefined
+		const interactiveMsg = proto.Message.InteractiveMessage.create({
+			...(header ? { header } : {}),
+			body: { text: String(bodyText) },
+			...(rawMsg.footer ? { footer: { text: String(rawMsg.footer) } } : {}),
+			nativeFlowMessage: {
+				buttons,
+				messageVersion: 1,
+				...(iosParamsJson ? { messageParamsJson: iosParamsJson } : {})
+			}
+		})
+		if (isIosStyle) {
+			m = {
+				viewOnceMessage: {
+					message: {
+						messageContextInfo: {
+							deviceListMetadata: {},
+							deviceListMetadataVersion: 2
+						},
+						interactiveMessage: interactiveMsg
+					}
+				}
+			}
+		} else {
+			m = { interactiveMessage: interactiveMsg }
+		}
 	} else {
 		m = await prepareWAMessageMedia(msg as any, options)
 	}
 
-	if (hasProp(msg, 'buttons')) {
+	if (hasProp(msg, 'nativeFlowButtons') && Array.isArray((msg as any).buttons)) {
+		const rawMsg: any = msg
+		const bodyText = rawMsg.text ?? rawMsg.caption ?? ''
+		const buttons = rawMsg.buttons.map((b: any) =>
+			buildNativeFlowButton({
+				...b,
+				type:
+					b?.type ??
+					b?.name ??
+					(b?.url ?? b?.displayUrl
+						? 'cta_url'
+						: b?.phoneNumber ?? b?.phone
+							? 'cta_call'
+							: b?.couponCode ?? b?.code
+								? 'cta_copy'
+								: b?.sections
+									? 'single_select'
+									: 'quick_reply')
+			})
+		)
+		let header: any
+		if (rawMsg.image || rawMsg.video || rawMsg.document) {
+			header = {
+				title: rawMsg.title || '',
+				subtitle: rawMsg.subtitle || '',
+				hasMediaAttachment: true,
+				...m
+			}
+		} else if (rawMsg.title || rawMsg.subtitle) {
+			header = {
+				title: rawMsg.title || '',
+				subtitle: rawMsg.subtitle || '',
+				hasMediaAttachment: false
+			}
+		}
+		m = {
+			interactiveMessage: proto.Message.InteractiveMessage.create({
+				...(header ? { header } : {}),
+				body: { text: String(bodyText) },
+				...(rawMsg.footer ? { footer: { text: String(rawMsg.footer) } } : {}),
+				nativeFlowMessage: {
+					buttons,
+					messageVersion: 1
+				}
+			})
+		}
+	} else if (hasProp(msg, 'buttons')) {
 		const buttonsMessage: proto.Message.IButtonsMessage = {
 			buttons: msg.buttons.map((button: any) => {
 				const buttonText = button.text || button.buttonText

@@ -175,9 +175,23 @@ const MIXED_NATIVE_FLOW = {
 	]
 }
 
+const unwrapBizTarget = (message: proto.IMessage): proto.IMessage => {
+	let current: any = message
+	for (let i = 0; i < 6 && current; i++) {
+		if (current.viewOnceMessage?.message) current = current.viewOnceMessage.message
+		else if (current.viewOnceMessageV2?.message) current = current.viewOnceMessageV2.message
+		else if (current.viewOnceMessageV2Extension?.message) current = current.viewOnceMessageV2Extension.message
+		else if (current.ephemeralMessage?.message) current = current.ephemeralMessage.message
+		else break
+	}
+	return current || message
+}
+
 export const getBizBinaryNode = (message: proto.IMessage): BinaryNode => {
-	const flowMsg = message.interactiveMessage?.nativeFlowMessage
-	const firstButtonName = flowMsg?.buttons?.[0]?.name
+	const target = unwrapBizTarget(message)
+	const flowMsg = target.interactiveMessage?.nativeFlowMessage
+	const buttons = flowMsg?.buttons || []
+	const firstButtonName = buttons[0]?.name
 	const qualityContent = {
 		tag: 'quality_control',
 		attrs: {

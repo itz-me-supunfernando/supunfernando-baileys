@@ -931,20 +931,7 @@ class Button extends BaseBuilder {
 
 		await this.#client.relayMessage(msg.key.remoteJid, msg.message, {
 			messageId: msg.key.id,
-			additionalNodes: [
-				{
-					tag: 'biz',
-					attrs: {},
-					content: [
-						{
-							tag: 'interactive',
-							attrs: { type: 'native_flow', v: '1' },
-							content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }],
-						},
-					],
-				},
-				...additionalNodes,
-			],
+			additionalNodes,
 			...options,
 		});
 		return msg;
@@ -1099,20 +1086,7 @@ class ButtonV2 extends BaseBuilder {
 
 		await this.#client.relayMessage(msg.key.remoteJid, msg.message, {
 			messageId: msg.key.id,
-			additionalNodes: [
-				{
-					tag: 'biz',
-					attrs: {},
-					content: [
-						{
-							tag: 'interactive',
-							attrs: { type: 'native_flow', v: '1' },
-							content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }],
-						},
-					],
-				},
-				...additionalNodes,
-			],
+			additionalNodes,
 			...options,
 		});
 		return msg;
@@ -1217,20 +1191,7 @@ class Carousel extends BaseBuilder {
 
 		await this.#client.relayMessage(msg.key.remoteJid, msg.message, {
 			messageId: msg.key.id,
-			additionalNodes: [
-				{
-					tag: 'biz',
-					attrs: {},
-					content: [
-						{
-							tag: 'interactive',
-							attrs: { type: 'native_flow', v: '1' },
-							content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }],
-						},
-					],
-				},
-				...additionalNodes,
-			],
+			additionalNodes,
 			...options,
 		});
 		return msg;
