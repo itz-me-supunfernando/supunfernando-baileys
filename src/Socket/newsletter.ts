@@ -144,14 +144,19 @@ export const makeNewsletterSocket = (config: SocketConfig) => {
 			)
 		},
 
-		newsletterMetadata: async (type: 'invite' | 'jid', key: string) => {
+		newsletterMetadata: async (type: 'invite' | 'jid', key: string, options: any = {}) => {
+			const inputType = String(type).toUpperCase()
 			const variables = {
-				fetch_creation_time: true,
-				fetch_full_image: true,
-				fetch_viewer_metadata: true,
+				fetch_creation_time: options.fetchCreationTime ?? true,
+				fetch_full_image: options.fetchFullImage ?? inputType !== 'INVITE',
+				fetch_viewer_metadata: options.fetchViewerMetadata ?? true,
+				fetch_pinned_messages: options.fetchPinnedMessages ?? false,
+				fetch_status_metadata: options.fetchStatusMetadata ?? false,
+				fetch_wamo_sub: options.fetchWamoSub ?? false,
 				input: {
 					key,
-					type: type.toUpperCase()
+					type: inputType,
+					...(options.viewRole ? { view_role: options.viewRole } : {})
 				}
 			}
 			const result = await executeWMexQuery<unknown>(variables, QueryIds.METADATA, XWAPaths.xwa2_newsletter_metadata, 'get')

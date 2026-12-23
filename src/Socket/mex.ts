@@ -38,7 +38,15 @@ export const executeWMexQuery = async <T>(
 	const result = await wMexQuery(variables, queryId, query, generateMessageTag, queryType)
 	const child = getBinaryNodeChild(result, 'result')
 	if (child?.content) {
-		const data = JSON.parse(child.content.toString())
+		const rawText = child.content.toString()
+		const jsonStart = rawText.indexOf('{')
+		const jsonText = jsonStart > 0 ? rawText.slice(jsonStart) : rawText
+		let data: any
+		try {
+			data = JSON.parse(jsonText)
+		} catch (err) {
+			throw new Boom(`Failed to parse MEX response JSON: ${(err as Error).message}`, { statusCode: 400, data: result })
+		}
 
 		if (data.errors && data.errors.length > 0) {
 			const errorMessages = data.errors.map((err: Error) => err.message || 'Unknown error').join(', ')
