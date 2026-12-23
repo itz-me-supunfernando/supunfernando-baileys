@@ -26,7 +26,7 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/version-0.0.18-25D366?style=flat-square" />
+  <img src="https://img.shields.io/badge/version-0.0.19-25D366?style=flat-square" />
   <img src="https://img.shields.io/badge/module-ESM-303846?style=flat-square" />
   <img src="https://img.shields.io/badge/dependencies-0%20runtime-7c3aed?style=flat-square" />
   <img src="https://img.shields.io/badge/maintained%20by-Mr.%20Supun%20Fernando-black?style=flat-square" />
@@ -375,7 +375,7 @@ await sock.sendMessage(jid, {
 // Classic Buttons, Carousel, Article Card & VIP Dock
 await sock.sendButtons(jid, { title: 'Quick Menu', text: 'Choose:', footer: 'Supun', buttons: [{ id: 'b1', text: 'Option 1' }] })
 await sock.sendVipDock(jid, {
-    image: './banner.jpg', title: 'Control Center', pills: ['🟢 Online', '⚡ v0.0.18'],
+    image: './banner.jpg', title: 'Control Center', pills: ['🟢 Online', '⚡ v0.0.19'],
     text: 'Select an action:', footer: 'supunfernando-baileys',
     buttons: [{ id: 'run', displayText: '⚡ Run' }, { type: 'copy', displayText: '📋 Copy', copy: 'SUPUN' }]
 })
@@ -428,7 +428,7 @@ await sock.sendBotFeedback(jid, msg.key, 'like') // 'like' | 'unlike' | 'positiv
 // 4. AIRich & HTML Mini Apps
 await sock.sendRichMessage(jid, { text: 'Quick AI Rich message', suggestions: ['Help', 'Status'] })
 await sock.sendCodeBlock(jid, 'const x = 42;', msg, { language: 'javascript', title: 'Snippet' })
-await sock.sendTable(jid, 'Summary', ['Item', 'Value'], [['Version', '0.0.18']])
+await sock.sendTable(jid, 'Summary', ['Item', 'Value'], [['Version', '0.0.19']])
 if (checkHtmlApp('<h1>Hello</h1>').ok) {
     await sock.sendRichHtml(jid, { title: 'Mini App', html: '<h1>Supun Baileys</h1>' })
 }
