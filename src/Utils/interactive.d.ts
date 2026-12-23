@@ -1,0 +1,12 @@
+export declare function buildNativeFlowButton(button: any): { name: string; buttonParamsJson: string };
+export declare function buildInteractiveMessage(options: any, prepareMedia: any, logger?: any): Promise<any>;
+export declare function buildButtonsMessage(options: any, prepareMedia: any): Promise<any>;
+export declare function buildTemplateMessage(options: any, prepareMedia: any): Promise<any>;
+export declare function buildListMessage(options: any): any;
+export declare function buildReplyButtons(buttons: any[]): any[];
+export declare function buildTemplateButtons(buttons: any[]): any[];
+export declare function buildListSections(sections: any[]): any[];
+export declare function buildNativeFlowResponse(options: any): any;
+export declare function getNativeFlowName(content: any): string | undefined;
+export declare function getBizNodeForMessage(message: any): any;
+export declare function getInteractiveResponse(message: any): any;
