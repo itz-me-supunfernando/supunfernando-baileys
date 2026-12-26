@@ -1,5 +1,5 @@
 {
-    "name": "supunfernando-baileys",
+    "name": "supunfernando-bail",
     "version": "0.0.27",
     "type": "module",
     "description": "WhatsApp Baileys mod Powered by supunfernando",
@@ -7,11 +7,11 @@
     "license": "Apache-2.0",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/supunfernando/supunfernando-baileys.git"
+        "url": "git+https://github.com/itz-me-supunfernando/supunfernando-baileys.git"
     },
     "homepage": "https://supunofc.site",
     "bugs": {
-        "url": "https://github.com/supunfernando/supunfernando-baileys/issues"
+        "url": "https://github.com/itz-me-supunfernando/supunfernando-baileys/issues"
     },
   "keywords": [
     "automation",
