@@ -1518,8 +1518,16 @@ export const makeChatsSocket = (config: SocketConfig) => {
 		return parseSpamReportResponse(res)
 	}
 
+	/** Mute or unmute a contact's status updates ("Hide statuses"). */
+	const muteStatus = (jid: string, muted = true) => chatModify({ muteStatus: muted }, jid)
+
+	/** Unmute a contact's status updates. */
+	const unmuteStatus = (jid: string) => chatModify({ muteStatus: false }, jid)
+
 	return {
 		...sock,
+		muteStatus,
+		unmuteStatus,
 		reportSpam,
 		checkStatusWA,
 		serverProps,

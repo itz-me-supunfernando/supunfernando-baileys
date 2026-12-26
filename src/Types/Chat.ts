@@ -98,6 +98,10 @@ export type ChatModification =
 			mute: number | null
 	  }
 	| {
+			/** mute or unmute a contact's status updates */
+			muteStatus: boolean
+	  }
+	| {
 			clear: boolean
 			lastMessages: LastMessageList
 	  }

@@ -1175,6 +1175,22 @@ await sock.sendMessage(jid, {
 })
 ```
 
+### 🔕 Status Mute / Unmute & Newsletter Mute / Unmute
+
+```javascript
+// 1. Mute / Hide a contact's status updates
+await sock.muteStatus('9477xxxxxxx@s.whatsapp.net')
+// or using chatModify:
+await sock.chatModify({ muteStatus: true }, '9477xxxxxxx@s.whatsapp.net')
+
+// Unmute a contact's status updates
+await sock.unmuteStatus('9477xxxxxxx@s.whatsapp.net')
+
+// 2. Mute / Unmute a Newsletter (Channel)
+await sock.newsletterMute('120363xxxxxxxx@newsletter')
+await sock.newsletterUnmute('120363xxxxxxxx@newsletter')
+```
+
 ---
 
 ## 🌐 Community & Support

@@ -605,6 +605,18 @@ export const chatModificationToAppPatch = (mod: ChatModification, jid: string) =
 			apiVersion: 2,
 			operation: OP.SET
 		}
+	} else if ('muteStatus' in mod) {
+		patch = {
+			syncAction: {
+				userStatusMuteAction: {
+					muted: !!mod.muteStatus
+				}
+			},
+			index: ['userStatusMute', jid],
+			type: 'regular_high',
+			apiVersion: 6,
+			operation: OP.SET
+		}
 	} else if ('archive' in mod) {
 		patch = {
 			syncAction: {
@@ -846,6 +858,14 @@ export const processSyncAction = (
 				conditional: getChatUpdateConditional(id!, undefined)
 			}
 		])
+	} else if (action?.userStatusMuteAction) {
+		ev.emit('settings.update', {
+			setting: 'userStatusMute',
+			value: {
+				jid: id!,
+				muted: !!action.userStatusMuteAction.muted
+			}
+		} as any)
 	} else if (action?.archiveChatAction || type === 'archive' || type === 'unarchive') {
 		// okay so we've to do some annoying computation here
 		// when we're initially syncing the app state
