@@ -765,7 +765,7 @@ const processMessage = async (
 								{
 									pollUpdateMessageKey: message.key,
 									vote: voteMsg,
-									senderTimestampMs: (content.pollUpdateMessage.senderTimestampMs! as Long).toNumber(),
+									senderTimestampMs: toNumber(content.pollUpdateMessage.senderTimestampMs!),
 								}
 							]
 						}

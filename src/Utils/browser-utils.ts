@@ -24,6 +24,7 @@ export const Browsers: BrowsersMap = {
 	baileys: browser => ['Mac OS', browser, '14.7.6'],
 	windows: browser => ['Windows', browser, '10.0.26100'],
 	android: (browser = 'Android') => ['Android', browser, '13'],
+	androidPhone: (browser = 'Chrome') => ['Android', browser, '13'],
 	/** The appropriate browser based on your OS & release */
 	appropriate: browser => [PLATFORM_MAP[platform()] || 'Ubuntu', browser, release()]
 }

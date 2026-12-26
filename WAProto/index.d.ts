@@ -1,5 +1,22 @@
 import * as $protobuf from "protobufjs";
-import Long = require("long");
+interface Long {
+    low: number;
+    high: number;
+    unsigned: boolean;
+    toNumber(): number;
+    toInt(): number;
+    toString(radix?: number): string;
+    isZero(): boolean;
+    isNegative(): boolean;
+    equals(other: number | string | Long): boolean;
+    eq(other: number | string | Long): boolean;
+    getHighBits(): number;
+    getHighBitsUnsigned(): number;
+    getLowBits(): number;
+    getLowBitsUnsigned(): number;
+    toSigned(): Long;
+    toUnsigned(): Long;
+}
 export namespace proto {
 
     interface IADVDeviceIdentity {

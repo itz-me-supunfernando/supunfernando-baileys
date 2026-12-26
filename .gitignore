@@ -13,3 +13,4 @@ temp_packages
 bot/
 /VoIP/
 *.tgz.env
+node_modules/

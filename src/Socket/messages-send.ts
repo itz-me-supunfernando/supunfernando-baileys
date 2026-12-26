@@ -47,6 +47,13 @@ import { getUrlInfo } from '../Utils/link-preview'
 import { makeKeyedMutex, makeMutex } from '../Utils/make-mutex'
 import { getMessageReportingToken, shouldIncludeReportingToken } from '../Utils/reporting-utils'
 import {
+	buildScheduledMsgMetaNode,
+	buildUnscheduleProtocolMessage,
+	encodeScheduledMessage,
+	isScheduledTimeValid,
+	SCHEDULED_MSG_WINDOW
+} from '../Utils/scheduled-message.js'
+import {
 	buildMergedTcTokenIndexWrite,
 	isTcTokenExpired,
 	resolveIssuanceJid,
@@ -1435,6 +1442,12 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		getPatchMessageBeforeSending: () => currentPatchMessageBeforeSending,
 		setPatchMessageBeforeSending: (fn: typeof currentPatchMessageBeforeSending) => { currentPatchMessageBeforeSending = fn },
 		sendHTML,
+		scheduleMessage(jid: string, content: AnyMessageContent, scheduledAt: number | Date, options: any = {}) {
+			return (this as any).sendMessage(jid, content, { ...options, scheduledAt })
+		},
+		unscheduleMessage(jid: string, key: WAMessageKey, options: any = {}) {
+			return (this as any).sendMessage(jid, { unschedule: key } as any, options)
+		},
 		aiRich: () => new AIRich(sock as any),
 		airich: () => new AIRich(sock as any),
 		sendRichMessage: (jid: string, data: any, quoted?: WAMessage, opts: any = {}) =>
@@ -1690,6 +1703,15 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 				}
 			}
 
+			if (typeof content === 'object' && 'unschedule' in content && !!(content as any).unschedule) {
+				const unscheduleMsg = buildUnscheduleProtocolMessage((content as any).unschedule)
+				const msgId = await relayMessage(jid as string, unscheduleMsg, {
+					additionalAttributes: (options as any).additionalAttributes,
+					additionalNodes: (options as any).additionalNodes
+				})
+				return { key: { remoteJid: jid, fromMe: true, id: msgId }, message: unscheduleMsg } as any
+			}
+
 			if (
 				typeof content === 'object' &&
 				'disappearingMessagesInChat' in content &&
@@ -1782,6 +1804,40 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 						}
 					} as BinaryNode)
 					delete (content as any).ai
+				}
+
+				const rawSchedule =
+					(options as any).scheduledTimestampS ??
+					(options as any).scheduledAt ??
+					(options as any).schedule ??
+					(typeof content === 'object'
+						? ((content as any).scheduledTimestampS ?? (content as any).scheduledAt ?? (content as any).schedule)
+						: undefined)
+				if (rawSchedule !== undefined && rawSchedule !== null) {
+					const numSchedule = rawSchedule instanceof Date ? Math.floor(rawSchedule.getTime() / 1000) : Number(rawSchedule)
+					const scheduledTimestampS = numSchedule > 1e12 ? Math.floor(numSchedule / 1000) : Math.floor(numSchedule)
+					const scheduleWindow = isNewsletter ? SCHEDULED_MSG_WINDOW.newsletter : SCHEDULED_MSG_WINDOW.chat
+					if (!(options as any).skipScheduleWindowCheck && !isScheduledTimeValid(scheduledTimestampS, undefined, scheduleWindow)) {
+						throw new Boom(
+							`scheduledTimestampS must be between ${scheduleWindow.minSeconds}s and ${scheduleWindow.maxSeconds}s in the future`,
+							{ statusCode: 400 }
+						)
+					}
+					const encoded = encodeScheduledMessage(fullMsg.message!, (options as any).revealKey)
+					fullMsg.message = encoded.message
+					additionalNodes.push(
+						buildScheduledMsgMetaNode({
+							kind: 'schedule',
+							scheduledTimestampS,
+							revealKeyId: encoded.revealKeyId,
+							revealKey: encoded.revealKey
+						}) as BinaryNode
+					)
+					;(fullMsg as any).scheduledInfo = {
+						scheduledTimestampS,
+						revealKeyId: encoded.revealKeyId,
+						revealKey: encoded.revealKey
+					}
 				}
 
 				await relayMessage(jid as string, fullMsg.message!, {

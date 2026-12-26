@@ -1,7 +1,8 @@
 /* supunfernando-baileys — Maintained by Mr. Supun Fernando (https://supunofc.site). */
 import { Boom } from '../Foundation/boom.js';
 import { isJidGroup, isLidUser, isPnUser, jidDecode, jidNormalizedUser } from '../WABinary/index.js';
-import { getAggregateVotesInPollMessage, getButtonReplyInfo } from './messages.js';
+import { getAggregateVotesInPollMessage } from './messages.js';
+import { getInteractiveResponse } from './interactive.js';
 
 const UNITS = { s: 1000, m: 60000, h: 3600000, d: 86400000 };
 const MAX_MS = 2 ** 31 - 1;
@@ -216,7 +217,7 @@ export const makePollQuizExtras = (sock, config = {}) => {
         if (type !== 'notify' && type !== 'append') return;
         for (const msg of messages || []) {
             if (!msg || !msg.message) continue;
-            const reply = getButtonReplyInfo(msg);
+            const reply = getInteractiveResponse(msg);
             if (!reply?.id?.startsWith(PAGE_PREFIX)) continue;
             const tapKey = msg.key?.id ? `${msg.key.remoteJid || ''}|${msg.key.id}` : undefined;
             if (tapKey) {

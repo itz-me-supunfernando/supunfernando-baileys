@@ -7,7 +7,7 @@ on:
     tags:
       - 'v*'
   release:
-    types: [published, created]
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@10
 
       - name: Install Dependencies
         run: npm install --no-audit --no-fund

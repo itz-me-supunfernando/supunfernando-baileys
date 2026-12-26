@@ -741,6 +741,11 @@ export const makeSocket = (config: SocketConfig) => {
 	}
 
 	const requestPairingCode = async (phoneNumber: string, customPairingCode?: string): Promise<string> => {
+		const cleanPhone = String(phoneNumber || '').replace(/[^0-9]/g, '')
+		if (!cleanPhone) {
+			throw new Boom('Invalid phone number for pairing code', { statusCode: 400 })
+		}
+
 		const pairingCode = customPairingCode ?? bytesToCrockford(randomBytes(5))
 
 		if (customPairingCode && customPairingCode?.length !== 8) {
@@ -750,11 +755,11 @@ export const makeSocket = (config: SocketConfig) => {
 		authState.creds.pairingCode = pairingCode
 
 		authState.creds.me = {
-			id: jidEncode(phoneNumber, 's.whatsapp.net'),
+			id: jidEncode(cleanPhone, 's.whatsapp.net'),
 			name: '~'
 		}
 		ev.emit('creds.update', authState.creds)
-		await sendNode({
+		await query({
 			tag: 'iq',
 			attrs: {
 				to: S_WHATSAPP_NET,

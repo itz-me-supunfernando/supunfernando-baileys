@@ -397,6 +397,8 @@ const attachSupunEnhancements = (sock: any, newConfig: any, config: any = {}) =>
 		wrapped.sendViewOnceVoice = sock.sendViewOnceVoice
 		wrapped.analyzeScam = sock.analyzeScam
 		wrapped.createScheduledCall = sock.createScheduledCall
+		wrapped.scheduleMessage = (sock as any).scheduleMessage
+		wrapped.unscheduleMessage = (sock as any).unscheduleMessage
 		wrapped.buildCalendarInvite = sock.buildCalendarInvite
 		wrapped.pinChannel = sock.pinChannel
 		wrapped.unpinChannel = sock.unpinChannel
