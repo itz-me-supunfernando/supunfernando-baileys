@@ -1,5 +1,5 @@
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:ff6b6b,40:f06595,100:845ef7&text=supunfernando-baileys&fontAlignY=40&fontSize=36&fontColor=ffffff&desc=All-in-One%20Zero-Dependency%20WhatsApp%20Web%20API%20for%20Production%20Bots&descAlignY=60&descSize=16" alt="Header Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:ff6b6b,40:f06595,100:845ef7&text=supunfernando-bail&fontAlignY=40&fontSize=36&fontColor=ffffff&desc=All-in-One%20Zero-Dependency%20WhatsApp%20Web%20API%20for%20Production%20Bots&descAlignY=60&descSize=16" alt="Header Banner" />
 
 <br/>
 
@@ -11,7 +11,7 @@
 
 <br/><br/>
 
-# 🧑‍💻 supunfernando-baileys 🇱🇰
+# 🧑‍💻 supunfernando-bail 🇱🇰
 
 <p>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
@@ -84,7 +84,7 @@ High-performance ESM-first Baileys protocol toolkit featuring **O(1) `CommandEng
 
 ## ✨ Overview
 
-**`supunfernando-baileys`** is a **zero-runtime-dependency**, ESM-first WhatsApp Multi-Device library for Node.js maintained by **Mr. Supun Fernando**. It communicates directly with WhatsApp Web servers over WebSocket and Noise encryption without requiring a headless browser for messaging, while packing modern protocol extensions, an O(1) `CommandEngine`, built-in anti-ban protection, and integrated message builders out of the box.
+**`supunfernando-bail`** is a **zero-runtime-dependency**, ESM-first WhatsApp Multi-Device library for Node.js maintained by **Mr. Supun Fernando**. It communicates directly with WhatsApp Web servers over WebSocket and Noise encryption without requiring a headless browser for messaging, while packing modern protocol extensions, an O(1) `CommandEngine`, built-in anti-ban protection, and integrated message builders out of the box.
 
 | Area | Included Capabilities |
 |---|---|
@@ -114,13 +114,13 @@ High-performance ESM-first Baileys protocol toolkit featuring **O(1) `CommandEng
 
 ```bash
 # Using pnpm (Recommended)
-pnpm add supunfernando-baileys
+pnpm add supunfernando-bail
 
 # Using npm
-npm install supunfernando-baileys
+npm install supunfernando-bail
 
 # Using yarn
-yarn add supunfernando-baileys
+yarn add supunfernando-bail
 ```
 
 ### Importing the Socket & Integrated Utilities
@@ -141,7 +141,7 @@ import makeWASocket, {
     sPR,
     makeVoipClient,
     makeCallEngine
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 ```
 
 > 💡 **Zero runtime dependencies & built-in MessageBuilder v4.7.** You do not need to install any separate builder package.
@@ -202,7 +202,7 @@ await sock.reloadCommands()
 import makeWASocket, {
     makeWASocketWithLatestVersion,
     useMultiFileAuthState
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 import pino from 'pino'
 
 const { state, saveCreds } = await useMultiFileAuthState('./session')
@@ -232,7 +232,7 @@ await sock.ping()
 Pair via phone number without scanning a QR code (supports optional 8-character custom codes):
 
 ```javascript
-import makeWASocket, { useMultiFileAuthState, delay } from 'supunfernando-baileys'
+import makeWASocket, { useMultiFileAuthState, delay } from 'supunfernando-bail'
 
 const { state, saveCreds } = await useMultiFileAuthState('./session')
 
@@ -255,7 +255,7 @@ sock.ev.on('creds.update', saveCreds)
 
 ```javascript
 // Auto-resolve live WhatsApp Web version at startup:
-import makeWASocket, { getLiveWaWebVersion } from 'supunfernando-baileys'
+import makeWASocket, { getLiveWaWebVersion } from 'supunfernando-bail'
 
 const liveVersion = await getLiveWaWebVersion()
 const sock = makeWASocket({
@@ -266,7 +266,7 @@ const sock = makeWASocket({
 
 ### 3. Terminal Connect Banner
 
-When `connection === 'open'` triggers, `supunfernando-baileys` automatically displays a full-color HUD banner (and auto-switches to a compact rail layout on narrow mobile terminals `< 72` columns):
+When `connection === 'open'` triggers, `supunfernando-bail` automatically displays a full-color HUD banner (and auto-switches to a compact rail layout on narrow mobile terminals `< 72` columns):
 
 ```javascript
 const sock = makeWASocket({
@@ -326,7 +326,7 @@ All included auth adapters return `{ state, saveCreds }` (database adapters also
 
 ### Multi-File (Default) & Single-File
 ```javascript
-import { useMultiFileAuthState, useSingleFileAuthState } from 'supunfernando-baileys'
+import { useMultiFileAuthState, useSingleFileAuthState } from 'supunfernando-bail'
 
 const { state, saveCreds } = await useMultiFileAuthState('./session')
 // Or single JSON file:
@@ -335,7 +335,7 @@ const { state, saveCreds } = await useMultiFileAuthState('./session')
 
 ### SQLite (`node:sqlite` built-in or `better-sqlite3`)
 ```javascript
-import { useSqliteAuthState } from 'supunfernando-baileys'
+import { useSqliteAuthState } from 'supunfernando-bail'
 
 // Zero external dependencies on Node 22.5+:
 const { state, saveCreds, clearAuth, close } = await useSqliteAuthState('./session.db')
@@ -351,7 +351,7 @@ import {
     useMongoAuthState,
     useRedisAuthState,
     useNekoDBAuth
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 // Keyv per-type routing (npm i keyv @keyv/redis @keyv/mongo)
 const keyvAuth = await useKeyvAuthState({
@@ -381,7 +381,7 @@ import makeWASocket, {
     makeCacheableSignalKeyStore,
     useMultiFileAuthState,
     makeInMemoryStore
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 const { state, saveCreds } = await useMultiFileAuthState('./session')
 const store = makeInMemoryStore({}) // requires @adiwajshing/keyed-db if used
@@ -410,7 +410,7 @@ Modern WhatsApp sessions frequently address users with `@lid` in addition to `@s
 import {
     getContentType,
     normalizeMessageContent
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 sock.ev.on('messages.upsert', async ({ messages }) => {
     for (const msg of messages) {
@@ -448,7 +448,7 @@ sock.onViewOnceMessage((info) => console.log('View-once received:', info))
 
 ```javascript
 // Simple text
-await sock.sendMessage(jid, { text: 'Hello from supunfernando-baileys!' })
+await sock.sendMessage(jid, { text: 'Hello from supunfernando-bail!' })
 
 // Mentions
 await sock.sendMessage(groupJid, {
@@ -481,7 +481,7 @@ await sock.sendMessage(jid, { document: { url: './archive.zip' }, mimetype: 'app
 ### Downloading Received Media & View-Once
 
 ```javascript
-import { downloadMediaMessage } from 'supunfernando-baileys'
+import { downloadMediaMessage } from 'supunfernando-bail'
 import fs from 'fs'
 
 const buffer = await downloadMediaMessage(
@@ -500,7 +500,7 @@ const capturedViewOnce = sock.getViewOnce(quotedMsgId)
 ### Reactions, Editing, Deleting & Pinning
 
 ```javascript
-import { proto } from 'supunfernando-baileys'
+import { proto } from 'supunfernando-bail'
 
 await sock.sendReaction(jid, msg.key, '🔥')
 await sock.removeReaction(jid, msg.key)
@@ -518,14 +518,14 @@ import {
     getCtaReplyInfo,
     getInteractiveResponse,
     checkNativeFlowButtons
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 // 1. Modern Interactive NativeFlow (Android, iOS & WhatsApp Web)
 await sock.sendMessage(jid, {
     interactive: {
         header: { title: 'Mr. Supun Fernando Store', subtitle: 'Automation', image: { url: './banner.jpg' } },
         body: 'Choose an action below:',
-        footer: 'supunfernando-baileys',
+        footer: 'supunfernando-bail',
         nativeFlow: {
             buttons: [
                 { type: 'quick_reply', text: 'Menu', id: 'menu' },
@@ -555,7 +555,7 @@ await sock.sendMessage(jid, {
 await sock.sendButtons(jid, {
     title: 'Quick Menu',
     text: 'Choose an action:',
-    footer: 'supunfernando-baileys',
+    footer: 'supunfernando-bail',
     buttons: [
         { id: 'btn_1', text: 'Option 1' },
         { id: 'btn_2', text: 'Option 2' }
@@ -574,7 +574,7 @@ await sock.sendCarousel(jid, {
 })
 
 await sock.sendArticleCard(jid, {
-    botName: 'supunfernando-baileys',
+    botName: 'supunfernando-bail',
     body: 'Article / Link preview card',
     sourceUrl: 'https://supunofc.site'
 })
@@ -585,7 +585,7 @@ await sock.sendVipDock(jid, {
     title: 'Control Center',
     pills: ['🟢 Online', '⚡ v7.0.6'],
     text: 'Select an action below:',
-    footer: 'supunfernando-baileys',
+    footer: 'supunfernando-bail',
     buttons: [
         { id: 'quick_run', displayText: '⚡ Quick Run' },
         { type: 'copy', displayText: '📋 Copy ID', copy: 'SUPUN-2026' },
@@ -694,7 +694,7 @@ await sock.sendMessage(jid, {
     stickerPack: {
         name: 'Supun Stickers',
         publisher: 'Mr. Supun Fernando',
-        description: 'supunfernando-baileys',
+        description: 'supunfernando-bail',
         cover: { url: './cover.png' },
         stickers: [
             { data: { url: './s1.webp' }, emojis: ['🔥'] },
@@ -707,12 +707,12 @@ await sock.sendMessage(jid, {
 ### Rich Link Cards, External Ad Reply & Split Payments
 
 ```javascript
-import { SplitPaymentStatus, ReminderFrequency } from 'supunfernando-baileys'
+import { SplitPaymentStatus, ReminderFrequency } from 'supunfernando-bail'
 
 await sock.sendMessage(jid, {
-    text: 'supunfernando-baileys',
+    text: 'supunfernando-bail',
     externalAdReply: {
-        title: 'supunfernando-baileys',
+        title: 'supunfernando-bail',
         body: 'Zero-Dep WhatsApp Multi-Device Engine',
         thumbnail: fs.readFileSync('./cover.jpg'),
         url: 'https://supunofc.site',
@@ -744,14 +744,14 @@ All 5 builders (`Button`, `ButtonV2`, `Carousel`, `AIRich`, `Toolkit`) plus all 
 ### Buttons, Native Flow & Carousels
 
 ```javascript
-import { MB } from 'supunfernando-baileys'
+import { MB } from 'supunfernando-bail'
 
 // 1. Native Flow Interactive Buttons
 await new MB.Button(sock)
     .setImage('https://example.com/banner.jpg')
     .setTitle('Mr. Supun Fernando Menu')
     .setBody('Choose an action below:')
-    .setFooter('supunfernando-baileys')
+    .setFooter('supunfernando-bail')
     .addReply('Ping', 'ping')
     .addUrl('Website', 'https://supunofc.site')
     .addCopy('Copy Code', 'SUPUN2026')
@@ -761,7 +761,7 @@ await new MB.Button(sock)
 await new MB.Button(sock)
     .setTitle('Service Menu')
     .setBody('Select a category:')
-    .setFooter('supunfernando-baileys')
+    .setFooter('supunfernando-bail')
     .addSelection('Open Menu')
     .makeSection('Main')
     .makeRow('', 'Profile', 'Open your profile', 'profile')
@@ -772,7 +772,7 @@ await new MB.Button(sock)
 await new MB.ButtonV2(sock)
     .setTitle('Quick Actions')
     .setBody('Pick an option:')
-    .setFooter('supunfernando-baileys')
+    .setFooter('supunfernando-bail')
     .addButton('Menu', 'menu')
     .addButton('Status', 'status')
     .send(jid)
@@ -786,7 +786,7 @@ const card1 = await new MB.Button(sock)
 
 await new MB.Carousel(sock)
     .setBody('Swipe cards to browse:')
-    .setFooter('supunfernando-baileys')
+    .setFooter('supunfernando-bail')
     .addCard([card1])
     .send(jid)
 ```
@@ -794,14 +794,14 @@ await new MB.Carousel(sock)
 ### AIRich, A2UI Cards & HTML Mini Apps
 
 ```javascript
-import { MB, checkHtmlApp } from 'supunfernando-baileys'
+import { MB, checkHtmlApp } from 'supunfernando-bail'
 
 // AIRich message with text, syntax-highlighted code, table, and suggestions
 const rich = new MB.AIRich(sock)
     .setTitle('Supun AI Assistant')
     .setFooter('Powered by AIRich')
     .addText('Hello! Here is your rich diagnostic report:')
-    .addCode('javascript', `console.log('Hello from supunfernando-baileys')`)
+    .addCode('javascript', `console.log('Hello from supunfernando-bail')`)
     .addTable([
         ['Module', 'Status'],
         ['CommandEngine', 'O(1) Ready'],
@@ -827,7 +827,7 @@ if (report.ok) {
 Integrated local, API-free group history bundle builder:
 
 ```javascript
-import { cfc } from 'supunfernando-baileys'
+import { cfc } from 'supunfernando-bail'
 
 const history = cfc(sock).builder()
 const message = history.addText('Hello from CFC bundle', {
@@ -886,11 +886,11 @@ import {
     linkSticker,
     musicSticker,
     makeStatusAudienceMetadata
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 // 1. Styled Text / Media / Voice Status
 await sock.sendStatus({
-    text: '🚀 supunfernando-baileys!',
+    text: '🚀 supunfernando-bail!',
     backgroundColor: '#1e293b',
     textColor: '#ffffff',
     font: StatusFont.BEBAS_NEUE
@@ -1023,7 +1023,7 @@ await sock.newsletterTheme(channelJid, { type: 'image', image: './wallpaper.jpg'
 ## 📞 VoIP Audio, Video, Screen-Share & Recorder
 
 ```javascript
-import { Voip, makeVoipClient, makeCallEngine } from 'supunfernando-baileys'
+import { Voip, makeVoipClient, makeCallEngine } from 'supunfernando-bail'
 
 // 1. High-level Call Engine (Audio / Video / Auto-downgrade)
 const calls = makeCallEngine(sock, { ffmpegPath: 'ffmpeg', ffprobePath: 'ffprobe', maxConcurrentCalls: 4 })
@@ -1105,7 +1105,7 @@ import {
     makeQuestionMessage,
     makeCommentMessage,
     makeEventInviteMessage
-} from 'supunfernando-baileys'
+} from 'supunfernando-bail'
 
 const at = Math.floor(Date.now() / 1000) + 3600
 if (isScheduledTimeValid(at)) {
@@ -1138,7 +1138,7 @@ const cMsg = makeCommentMessage({ text: 'Great post!' })
 ## 🛡️ Account Health, Anti-Ban & Low-Latency Tuning
 
 ```javascript
-import makeWASocket, { checkStatusWA, filterOptInRecipients } from 'supunfernando-baileys'
+import makeWASocket, { checkStatusWA, filterOptInRecipients } from 'supunfernando-bail'
 
 // 1. Ultra-Low-Latency & Built-in Antiban Configuration
 const fastSock = makeWASocket({
